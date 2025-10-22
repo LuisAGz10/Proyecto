@@ -1,0 +1,26 @@
+console.log('-------------------- Actividad 12 - fetch-api -------------------);');
+
+
+import type { GiphyRandomResponse } from './../data/giphy.response'; 
+
+const API_KEY = 'zQ2aHoKi6TUHuCLhgzgU4ry6z0Euwo5K';
+
+const myRequest = fetch(
+  `https://api.giphy.com/v1/gifs/random?api_key=${API_KEY}`
+);
+
+const createImageInsideDOM = (url: string) => {
+  const imgElement = document.createElement('img');
+  imgElement.src = url;
+  document.body.append(imgElement);
+};
+
+myRequest
+  .then((response) => response.json())
+  .then(({ data }: GiphyRandomResponse) => { // Ahora TypeScript ya sabe qué es esto
+    const imageUrl = data.images.original.url;
+    createImageInsideDOM(imageUrl);
+  })
+  .catch((err) => {
+    console.error(err);
+  });
